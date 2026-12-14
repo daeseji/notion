@@ -12,7 +12,7 @@ ADHD·실행력 올인원 노션 템플릿에 들어가는 위젯의 정적 호�
 | 04 브레인 덤프 | `/widgets/widget-4-braindump.html` | 520 |
 | Lite (무료) | `/widgets-lite/widget-lite-pick3.html` | 460 |
 
-전체 주소는 `https://daeseji.github.io/adhd-notion-widgets` 뒤에 위 경로를 붙입니다.
+전체 주소는 `https://daeseji.github.io/notion` 뒤에 위 경로를 붙입니다.
 
 ## 노션에 붙이기
 
