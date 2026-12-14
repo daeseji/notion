@@ -1,0 +1,21 @@
+{
+  "name": "혜택·이벤트 대시보드",
+  "short_name": "혜택대시보드",
+  "description": "응모·적립·당첨을 한눈에 보는 혜택 대시보드",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F2F2F7",
+  "theme_color": "#3182F6",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
