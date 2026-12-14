@@ -331,17 +331,28 @@ function logs(){
     .filter(function(x){ return x.at; });
 }
 
-/* ────────── 서버 ────────── */
+/* ────────── 서버 (PWA 정적 폴백 포함) ────────── */
+var SHEET_CACHE = null;
 function refresh(force){
-  var url = 'api/load' + (force ? '?refresh=1' : '');
-  return fetch(url).then(function(r){ return r.json(); }).then(function(j){
+  return fetch('data.json' + (force ? '?t=' + Date.now() : '')).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.today) { DATA = j; TODAY = j.today; render(); }
   }).catch(function(){});
 }
 
 function listFor(src, from, to, ch){
-  var q = 'api/list?src=' + encodeURIComponent(src) + '&from=' + from + '&to=' + to + (ch ? '&ch=' + ch : '');
-  return fetch(q).then(function(r){ return r.json(); }).then(function(j){ return (j && j.items) || []; });
+  var p = SHEET_CACHE ? Promise.resolve(SHEET_CACHE) : fetch('sheet.json').then(function(r){ return r.json(); }).then(function(j){
+    SHEET_CACHE = (j && j.items) || [];
+    return SHEET_CACHE;
+  });
+  return p.then(function(items){
+    return items.filter(function(it){
+      if (from && it.d && it.d < from) return false;
+      if (to && it.d && it.d > to) return false;
+      if (ch === 'ig') return it.ch === 'ig';
+      if (!ch) return it.ch !== 'ig';
+      return true;
+    });
+  }).catch(function(){ return []; });
 }
 
 /* ────────── 머리말 ────────── */
