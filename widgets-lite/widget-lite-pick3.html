@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘 딱 3개 · Lite</title>
+<style>
+  @font-face{
+    font-family:"Pretendard";
+    src:url("../fonts/Pretendard-UI.woff2") format("woff2");
+    font-weight:45 920;font-style:normal;font-display:swap;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+  .w[data-palette="pastel"][data-mode="light"]{--bg:#FAF5EC;--surface:#FFFDF8;--surface2:#F3EDE2;--ink:#211E19;--muted:#7B7365;--line:#E7DFD1;--accent:#E4572E;--on-accent:#FFF8F2;--soft:#F9DDD3;--shadow:0 14px 34px -24px rgba(70,45,20,.45)}
+  .w[data-palette="pastel"][data-mode="dark"]{--bg:#1A1714;--surface:#232019;--surface2:#2C2820;--ink:#F4EDE3;--muted:#A79D8D;--line:#3A342B;--accent:#FF7A55;--on-accent:#2A1008;--soft:#3D2A22;--shadow:0 18px 40px -24px #000}
+  .w[data-palette="mono"][data-mode="light"]{--bg:#F3F3F1;--surface:#FFFFFF;--surface2:#EAEAE7;--ink:#141414;--muted:#6E6E68;--line:#DCDCD7;--accent:#141414;--on-accent:#FFFFFF;--soft:#E6E6E2;--shadow:0 14px 34px -26px rgba(0,0,0,.4)}
+  .w[data-palette="mono"][data-mode="dark"]{--bg:#101010;--surface:#181818;--surface2:#212121;--ink:#F2F2F2;--muted:#9A9A94;--line:#2C2C2C;--accent:#F2F2F2;--on-accent:#101010;--soft:#242424;--shadow:0 18px 40px -24px #000}
+  .w[data-palette="neon"][data-mode="dark"]{--bg:#08080C;--surface:#111118;--surface2:#181820;--ink:#F4F4F8;--muted:#8E8EA0;--line:#26262F;--accent:#C8FF00;--on-accent:#0A0A0A;--soft:#1F2410;--shadow:0 0 0 1px #C8FF0012,0 20px 50px -30px #C8FF0030}
+  .w[data-palette="neon"][data-mode="light"]{--bg:#F6F6FA;--surface:#FFFFFF;--surface2:#EFEFF6;--ink:#0C0C12;--muted:#6C6C7E;--line:#E1E1EC;--accent:#C4006B;--on-accent:#FFFFFF;--soft:#FBE0EE;--shadow:0 14px 34px -26px rgba(30,20,60,.35)}
+  html,body{background:var(--bg,#FAF5EC)}
+  body{font-family:var(--font);-webkit-font-smoothing:antialiased;color:var(--ink);padding:18px;display:flex;justify-content:center}
+  .w{width:100%;max-width:480px;background:var(--bg);color:var(--ink);line-height:1.45;transition:background .25s,color .25s}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .brand{display:flex;align-items:center;gap:8px}
+  .mark{width:24px;height:24px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+  .mark svg{width:14px;height:14px}
+  h1{font-size:17px;font-weight:800;letter-spacing:-.03em}
+  .ctrls{display:flex;gap:5px;align-items:center}
+  .sw{width:17px;height:17px;border-radius:50%;border:1px solid var(--line);cursor:pointer;padding:0}
+  .sw[data-p="pastel"]{background:linear-gradient(135deg,#F7E9D4 40%,#E4572E 41%)}
+  .sw[data-p="mono"]{background:linear-gradient(135deg,#fff 40%,#1a1a1a 41%)}
+  .sw[data-p="neon"]{background:linear-gradient(135deg,#0b0b12 40%,#C8FF00 41%)}
+  .sw[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
+  .ghost{font:inherit;font-size:11px;font-weight:700;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:8px;height:24px;padding:0 7px;cursor:pointer}
+  .ghost:hover{color:var(--ink);border-color:var(--ink)}
+  .card{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:13px;box-shadow:var(--shadow)}
+  .hint{font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.45}
+  .slot{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:8px 9px;background:var(--bg);margin-bottom:6px}
+  .slot .n{font-size:10px;font-weight:900;color:var(--accent);border:1px solid var(--accent);width:16px;height:16px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+  .slot.done .n{background:var(--accent);color:var(--on-accent)}
+  .slot input[type=text]{flex:1;min-width:0;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:transparent;border:0;padding:2px 0}
+  .slot input::placeholder{color:var(--muted);font-weight:500}
+  .slot input:focus{outline:none}
+  .slot input:disabled{text-decoration:line-through;color:var(--muted)}
+  .check{width:18px;height:18px;border:1.5px solid var(--muted);border-radius:6px;background:transparent;cursor:pointer;flex:0 0 auto;position:relative;padding:0}
+  .slot.done .check{background:var(--accent);border-color:var(--accent)}
+  .slot.done .check::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid var(--on-accent);border-width:0 2px 2px 0;transform:rotate(42deg)}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:10.5px;color:var(--muted)}
+  .foot b{color:var(--ink)}
+  .reset{font:inherit;font-size:10.5px;font-weight:700;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 8px;cursor:pointer}
+  .reset:hover{color:var(--ink);border-color:var(--ink)}
+  .brandline{margin-top:12px;font-size:10px;color:var(--muted);text-align:center;line-height:1.6}
+  .w.transparent{background:transparent}
+  .w.bare .bar,.w.bare .brandline{display:none}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);font-size:11px;font-weight:600;padding:7px 12px;border-radius:99px;opacity:0;pointer-events:none;transition:.2s;z-index:9}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:420px){body{padding:12px}}
+</style>
+</head>
+<body>
+<main class="w" id="w" data-palette="pastel" data-mode="light">
+  <div class="bar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 7h9M5 12h14M5 17h7"/></svg></span>
+      <h1>오늘 딱 3개</h1>
+    </div>
+    <div class="ctrls">
+      <button class="sw" data-p="pastel" aria-label="파스텔" aria-pressed="true"></button>
+      <button class="sw" data-p="mono" aria-label="모노" aria-pressed="false"></button>
+      <button class="sw" data-p="neon" aria-label="네온" aria-pressed="false"></button>
+      <button class="ghost" id="modeBtn" aria-label="다크 모드">☾</button>
+    </div>
+  </div>
+
+  <section class="card">
+    <p class="hint">세 개만 적어. 그 이상은 오늘 안 해도 되는 일이야. 끝나면 체크.</p>
+    <div class="slot" data-i="0">
+      <span class="n">1</span>
+      <input type="text" maxlength="60" placeholder="오늘 제일 중요한 것" aria-label="첫 번째 할 일">
+      <button class="check" type="button" aria-label="완료" aria-pressed="false"></button>
+    </div>
+    <div class="slot" data-i="1">
+      <span class="n">2</span>
+      <input type="text" maxlength="60" placeholder="두 번째" aria-label="두 번째 할 일">
+      <button class="check" type="button" aria-label="완료" aria-pressed="false"></button>
+    </div>
+    <div class="slot" data-i="2">
+      <span class="n">3</span>
+      <input type="text" maxlength="60" placeholder="세 번째" aria-label="세 번째 할 일">
+      <button class="check" type="button" aria-label="완료" aria-pressed="false"></button>
+    </div>
+    <div class="foot">
+      <span>끝낸 것 <b id="done">0</b> / 3</span>
+      <button class="reset" id="reset">다음 날로</button>
+    </div>
+  </section>
+
+  <p class="brandline">Lite 버전 · 이 브라우저에만 저장<br>사분면·타이머·디데이·브레인덤프는 풀세트에</p>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  const Q = new URLSearchParams(location.search);
+  const INSTANCE = (Q.get("id")||"").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,24);
+  const KEY = "adhd-lite-pick3-v1" + (INSTANCE ? "::"+INSTANCE : "");
+  const root = document.getElementById("w");
+  const $ = id => document.getElementById(id);
+  const todayStr = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+
+  const defaults = {palette:"pastel", mode:"light", day:todayStr(), items:[
+    {text:"", done:false},{text:"", done:false},{text:"", done:false}
+  ]};
+  let S = load();
+  function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(!raw) return structuredClone(defaults);
+      const p = JSON.parse(raw);
+      const items = Array.isArray(p.items) && p.items.length === 3
+        ? p.items.map(x=>({text:String((x&&x.text)||"").slice(0,60), done:!!(x&&x.done)}))
+        : defaults.items.map(x=>({...x}));
+      return {palette:p.palette||"pastel", mode:p.mode||"light", day:p.day||todayStr(), items};
+    }catch(e){ return structuredClone(defaults); }
+  }
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+
+  function applyTheme(){
+    root.dataset.palette = S.palette; root.dataset.mode = S.mode;
+    const bg = root.classList.contains("transparent") ? "transparent" : (getComputedStyle(root).getPropertyValue("--bg").trim() || "#FAF5EC");
+    document.body.style.background = bg; document.documentElement.style.background = bg;
+    document.querySelectorAll(".sw").forEach(b=> b.setAttribute("aria-pressed", String(b.dataset.p === S.palette)));
+    $("modeBtn").textContent = S.mode === "dark" ? "☀" : "☾";
+  }
+  function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"),1600); }
+
+  function render(){
+    document.querySelectorAll(".slot").forEach((slot,i)=>{
+      const it = S.items[i]; const inp = slot.querySelector("input"); const chk = slot.querySelector(".check");
+      inp.value = it.text; inp.disabled = it.done; chk.setAttribute("aria-pressed", String(it.done));
+      slot.classList.toggle("done", it.done);
+    });
+    $("done").textContent = S.items.filter(x=>x.done).length;
+    applyTheme(); save();
+  }
+
+  document.querySelectorAll(".slot").forEach((slot,i)=>{
+    slot.querySelector("input").addEventListener("input", e=>{
+      S.items[i].text = e.target.value.slice(0,60); save();
+    });
+    slot.querySelector(".check").addEventListener("click", ()=>{
+      if(!S.items[i].text.trim()){ toast("할 일을 먼저 적어줘"); return; }
+      S.items[i].done = !S.items[i].done; render();
+      if(S.items.filter(x=>x.done).length === 3) toast("3개 다 끝냈어. 오늘은 이걸로 충분함.");
+    });
+  });
+  $("reset").addEventListener("click", ()=>{
+    if(!confirm("오늘 걸 비우고 새로 시작할까?")) return;
+    S.items = [{text:"",done:false},{text:"",done:false},{text:"",done:false}];
+    S.day = todayStr(); render(); toast("새로 시작");
+  });
+  document.querySelectorAll(".sw").forEach(b=> b.addEventListener("click", ()=>{ S.palette=b.dataset.p; render(); }));
+  $("modeBtn").addEventListener("click", ()=>{ S.mode = S.mode==="dark"?"light":"dark"; render(); });
+
+  (function params(){
+    const th=Q.get("theme"); if(["pastel","mono","neon"].includes(th)) S.palette=th;
+    const md=Q.get("mode"); if(["light","dark"].includes(md)) S.mode=md;
+    if(Q.get("bg")==="transparent"){ root.classList.add("transparent"); }
+    if(Q.get("bare")==="1"){ root.classList.add("bare"); }
+  })();
+
+  /* 날짜가 바뀌면 이전 날 항목은 비우고 새로 */
+  if(S.day !== todayStr() && S.items.every(x=>x.done)){ S.items=[{text:"",done:false},{text:"",done:false},{text:"",done:false}]; S.day=todayStr(); }
+  render();
+})();
+</script>
+</body>
+</html>

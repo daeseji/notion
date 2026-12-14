@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADHD 실행력 위젯 4종 · 주소 모음</title>
+<link rel="stylesheet" href="fonts/font.css">
+<style>
+  :root{
+    --ink:#211E19;--bg:#FAF5EC;--surface:#FFFDF8;--muted:#7B7365;--line:#E7DFD1;--accent:#E4572E;
+    --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#FAF5EC}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding:36px 20px 64px}
+  .wrap{max-width:860px;margin:0 auto}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--accent);margin-bottom:10px}
+  h1{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.25;margin-bottom:10px}
+  .lead{font-size:14px;color:var(--muted);max-width:560px;margin-bottom:26px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  a.card{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;transition:transform .12s,box-shadow .12s}
+  a.card:hover{transform:translateY(-2px);box-shadow:0 18px 36px -26px rgba(70,45,20,.5)}
+  .num{font-size:10px;font-weight:900;letter-spacing:.1em;color:var(--accent);margin-bottom:6px}
+  .card h2{font-size:15px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+  .card p{font-size:12px;color:var(--muted)}
+  .card .go{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;border-bottom:1.5px solid var(--accent);padding-bottom:1px}
+  section{border-top:1px solid var(--line);padding-top:20px;margin-top:26px}
+  h3{font-size:13px;font-weight:800;margin-bottom:8px}
+  p.small,li{font-size:12.5px;color:var(--muted)}
+  ol{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;background:#EFE8DA;border-radius:5px;padding:1px 4px;color:#5A5348;word-break:break-all}
+  .copy{margin-top:6px;display:block;background:#F3EDE2;border-radius:10px;padding:9px 11px;font-size:11.5px}
+  .note{margin-top:16px;font-size:11.5px;color:var(--muted);background:#F3EDE2;border-radius:12px;padding:12px 14px}
+  @media (max-width:620px){.grid{grid-template-columns:1fr}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">ADHD · 실행력 올인원</p>
+  <h1>오늘 하루가 돌아가는 위젯 4종</h1>
+  <p class="lead">전부 이 주소 안에서 돌아갑니다. 계정도, API 키도, 서버도 없습니다. 브라우저에만 저장되고, 노션에는 주소만 붙이면 됩니다.</p>
+
+  <div class="grid">
+    <a class="card" href="widgets/widget-1-eisenhower.html">
+      <p class="num">01 · EISENHOWER</p>
+      <h2>오늘의 사분면</h2>
+      <p>할 일을 네 칸에 던지고, 오늘 할 3개만 별표. 드래그로 칸 이동.</p>
+      <span class="go">열기 →</span>
+    </a>
+    <a class="card" href="widgets/widget-2-timer.html">
+      <p class="num">02 · TIME BLOCK</p>
+      <h2>지금 이거만</h2>
+      <p>타임블록 하나 잡고 25분 카운트다운. 탭 닫아도 시간은 계속.</p>
+      <span class="go">열기 →</span>
+    </a>
+    <a class="card" href="widgets/widget-3-dday.html">
+      <p class="num">03 · D-DAY</p>
+      <h2>며칠 남았어</h2>
+      <p>마감 3개까지, 가까운 순서로. 주간 챌린지 7칸 체크.</p>
+      <span class="go">열기 →</span>
+    </a>
+    <a class="card" href="widgets/widget-4-braindump.html">
+      <p class="num">04 · BRAIN DUMP</p>
+      <h2>머리 비우기</h2>
+      <p>잡생각을 쏟아내고 MIND RESET. 아이디어는 따로 보관.</p>
+      <span class="go">열기 →</span>
+    </a>
+  </div>
+  <div class="grid">
+    <a class="card" href="widgets-lite/widget-lite-pick3.html">
+      <p class="num">LITE · 무료</p>
+      <h2>오늘 딱 3개만</h2>
+      <p>세 개 적고 체크하는 위젯 하나. 본품 맛보기용.</p>
+      <span class="go">열기 →</span>
+    </a>
+  </div>
+
+  <section>
+    <h3>노션에 붙이는 법 (3분)</h3>
+    <ol>
+      <li>아래 주소를 통째로 복사합니다. 이미 올라가 있어서 따로 설치할 게 없습니다.</li>
+      <li>노션 페이지에서 <code>/임베드</code> 입력 → <code>임베드 블록</code> 선택 → 주소 붙여넣기. 폭은 100%, 높이는 아래 권장값.</li>
+      <li>테마를 고정하려면 주소 끝에 <code>?theme=neon&amp;mode=dark&amp;bare=1</code>을 붙입니다.</li>
+    </ol>
+    <span class="copy">사분면 <code>https://daeseji.github.io/adhd-notion-widgets/widgets/widget-1-eisenhower.html</code></span>
+    <span class="copy">타이머 <code>https://daeseji.github.io/adhd-notion-widgets/widgets/widget-2-timer.html</code></span>
+    <span class="copy">디데이 <code>https://daeseji.github.io/adhd-notion-widgets/widgets/widget-3-dday.html</code></span>
+    <span class="copy">브레인 덤프 <code>https://daeseji.github.io/adhd-notion-widgets/widgets/widget-4-braindump.html</code></span>
+    <span class="copy">Lite <code>https://daeseji.github.io/adhd-notion-widgets/widgets-lite/widget-lite-pick3.html</code></span>
+    <div class="note">
+      <b>권장 높이</b> 사분면 640 · 타이머 560 · 디데이 460 · 브레인 덤프 520 (px)
+    </div>
+  </section>
+
+  <section>
+    <h3>주소에 붙이는 옵션</h3>
+    <div class="note">
+      <code>theme</code> pastel · mono · neon &nbsp;/&nbsp; <code>mode</code> light · dark &nbsp;/&nbsp;
+      <code>bg=transparent</code> 배경 투명 &nbsp;/&nbsp; <code>bare=1</code> 위젯 안쪽만 &nbsp;/&nbsp;
+      <code>id=이름</code> 같은 위젯을 두 개 쓸 때 저장소 분리
+    </div>
+  </section>
+
+  <p class="note">데이터는 브라우저 localStorage에 남습니다. 기기를 바꾸거나 브라우저 데이터를 지우면 사라집니다. 백업이 필요하면 각 위젯의 화면을 캡처해 두세요. 위젯 코드는 구매자 본인 사용 범위이고, 재배포·재판매는 안 됩니다. 폰트는 Pretendard(SIL OFL 1.1)입니다.</p>
+</div>
+</body>
+</html>

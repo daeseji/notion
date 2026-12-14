@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘의 사분면 · 아이젠하워 + 딱 3개</title>
+<style>
+  @font-face{
+    font-family:"Pretendard";
+    src:url("../fonts/Pretendard-UI.woff2") format("woff2");
+    font-weight:45 920;font-style:normal;font-display:swap;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+    --r:18px; --rs:12px;
+  }
+  /* ---------- themes ---------- */
+  .w[data-palette="pastel"][data-mode="light"]{
+    --bg:#FAF5EC;--surface:#FFFDF8;--surface2:#F3EDE2;--ink:#211E19;--muted:#7B7365;
+    --line:#E7DFD1;--accent:#E4572E;--on-accent:#FFF8F2;--soft:#F9DDD3;--soft2:#DDEBE5;
+    --q1:#F7DFD4;--q2:#E3EEDA;--q3:#E0E9F1;--q4:#ECE9E2;--shadow:0 14px 34px -24px rgba(70,45,20,.45);
+  }
+  .w[data-palette="pastel"][data-mode="dark"]{
+    --bg:#1A1714;--surface:#232019;--surface2:#2C2820;--ink:#F4EDE3;--muted:#A79D8D;
+    --line:#3A342B;--accent:#FF7A55;--on-accent:#2A1008;--soft:#3D2A22;--soft2:#2C3A33;
+    --q1:#38251E;--q2:#2A3524;--q3:#232E38;--q4:#2B2823;--shadow:0 18px 40px -24px #000;
+  }
+  .w[data-palette="mono"][data-mode="light"]{
+    --bg:#F3F3F1;--surface:#FFFFFF;--surface2:#EAEAE7;--ink:#141414;--muted:#6E6E68;
+    --line:#DCDCD7;--accent:#141414;--on-accent:#FFFFFF;--soft:#E6E6E2;--soft2:#E6E6E2;
+    --q1:#F0F0EC;--q2:#F0F0EC;--q3:#F0F0EC;--q4:#F7F7F4;--shadow:0 14px 34px -26px rgba(0,0,0,.4);
+  }
+  .w[data-palette="mono"][data-mode="dark"]{
+    --bg:#101010;--surface:#181818;--surface2:#212121;--ink:#F2F2F2;--muted:#9A9A94;
+    --line:#2C2C2C;--accent:#F2F2F2;--on-accent:#101010;--soft:#242424;--soft2:#242424;
+    --q1:#1D1D1D;--q2:#1D1D1D;--q3:#1D1D1D;--q4:#161616;--shadow:0 18px 40px -24px #000;
+  }
+  .w[data-palette="neon"][data-mode="dark"]{
+    --bg:#08080C;--surface:#111118;--surface2:#181820;--ink:#F4F4F8;--muted:#8E8EA0;
+    --line:#26262F;--accent:#C8FF00;--on-accent:#0A0A0A;--soft:#1F2410;--soft2:#0E2430;
+    --q1:#1A1B12;--q2:#141E10;--q3:#101A22;--q4:#15151B;--shadow:0 0 0 1px #C8FF0012,0 20px 50px -30px #C8FF0030;
+  }
+  .w[data-palette="neon"][data-mode="light"]{
+    --bg:#F6F6FA;--surface:#FFFFFF;--surface2:#EFEFF6;--ink:#0C0C12;--muted:#6C6C7E;
+    --line:#E1E1EC;--accent:#C4006B;--on-accent:#FFFFFF;--soft:#FBE0EE;--soft2:#E0ECFF;
+    --q1:#FDEBF2;--q2:#EDF6E2;--q3:#E6F0FD;--q4:#F0F0F5;--shadow:0 14px 34px -26px rgba(30,20,60,.35);
+  }
+  html,body{background:var(--bg,#FAF5EC)}
+  body{
+    font-family:var(--font);-webkit-font-smoothing:antialiased;color:var(--ink);
+    padding:18px;display:flex;justify-content:center;
+  }
+  .w{
+    width:100%;max-width:980px;background:var(--bg);color:var(--ink);
+    font-family:var(--font);line-height:1.45;transition:background .25s,color .25s;
+  }
+
+  /* ---------- top bar ---------- */
+  .bar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .brand{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .mark{width:26px;height:26px;border-radius:9px;background:var(--accent);display:grid;place-items:center;flex:0 0 auto}
+  .mark svg{width:15px;height:15px;display:block}
+  h1{font-size:19px;font-weight:800;letter-spacing:-.03em}
+  .badge{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--muted);border:1px solid var(--line);padding:3px 7px;border-radius:999px}
+  .ctrls{display:flex;align-items:center;gap:6px}
+  .sw{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);cursor:pointer;padding:0;position:relative}
+  .sw[data-p="pastel"]{background:linear-gradient(135deg,#F7E9D4 40%,#E4572E 41%)}
+  .sw[data-p="mono"]{background:linear-gradient(135deg,#fff 40%,#1a1a1a 41%)}
+  .sw[data-p="neon"]{background:linear-gradient(135deg,#0b0b12 40%,#C8FF00 41%)}
+  .sw[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
+  .ghost{font:inherit;font-size:12px;font-weight:600;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:9px;height:27px;padding:0 8px;cursor:pointer}
+  .ghost:hover{color:var(--ink);border-color:var(--ink)}
+  .ghost:focus-visible,.sw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* ---------- progress ---------- */
+  .prog{height:4px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-bottom:16px}
+  .prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s ease}
+
+  /* ---------- focus board ---------- */
+  .focus{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:14px 14px 12px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .fhead{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+  .fhead h2{font-size:14px;font-weight:800;letter-spacing:-.02em}
+  .fhead p{font-size:11.5px;color:var(--muted)}
+  .fhead .cnt{margin-left:auto;font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .slot{
+    min-height:52px;border:1px dashed var(--line);border-radius:var(--rs);padding:8px 9px;
+    display:flex;gap:8px;align-items:flex-start;background:var(--bg);position:relative;
+  }
+  .slot.filled{border-style:solid;border-color:var(--accent);background:var(--soft)}
+  .slot .n{font-size:10px;font-weight:900;color:var(--accent);border:1px solid var(--accent);width:16px;height:16px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;margin-top:1px}
+  .slot.filled .n{background:var(--accent);color:var(--on-accent)}
+  .slot .t{font-size:12px;font-weight:600;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+  .slot .empty{font-size:11px;color:var(--muted);line-height:1.35}
+  .slot .x{position:absolute;top:3px;right:4px;border:0;background:transparent;color:var(--muted);font-size:13px;cursor:pointer;padding:2px 4px;line-height:1}
+  .slot.filled .t.done{text-decoration:line-through;opacity:.55}
+
+  /* ---------- matrix ---------- */
+  .matrix{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .q{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px;display:flex;flex-direction:column;min-height:190px;transition:box-shadow .15s,transform .15s}
+  .q[data-q="do"]{background:linear-gradient(180deg,var(--q1),var(--surface) 62%)}
+  .q[data-q="plan"]{background:linear-gradient(180deg,var(--q2),var(--surface) 62%)}
+  .q[data-q="delegate"]{background:linear-gradient(180deg,var(--q3),var(--surface) 62%)}
+  .q[data-q="drop"]{background:linear-gradient(180deg,var(--q4),var(--surface) 62%)}
+  .q.over{box-shadow:0 0 0 2px var(--accent) inset}
+  .qh{display:flex;align-items:center;gap:7px;margin-bottom:2px}
+  .qn{font-size:12.5px;font-weight:900;letter-spacing:-.02em}
+  .qt{font-size:9.5px;font-weight:700;letter-spacing:.05em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 6px;white-space:nowrap}
+  .qc{margin-left:auto;font-size:11px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+  .qnote{font-size:10.5px;color:var(--muted);margin-bottom:8px}
+  ul.list{list-style:none;display:flex;flex-direction:column;gap:5px;flex:1}
+  .task{display:flex;align-items:flex-start;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 7px;cursor:grab}
+  .task:active{cursor:grabbing}
+  .task.dragging{opacity:.4}
+  .grip{border:0;background:transparent;color:var(--muted);font-size:12px;cursor:grab;padding:0 1px;line-height:1.3;letter-spacing:-2px;flex:0 0 auto}
+  .check{width:15px;height:15px;flex:0 0 auto;border:1.5px solid var(--muted);border-radius:5px;background:transparent;cursor:pointer;padding:0;margin-top:1px;position:relative}
+  .task.done .check{background:var(--accent);border-color:var(--accent)}
+  .task.done .check::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid var(--on-accent);border-width:0 1.8px 1.8px 0;transform:rotate(42deg)}
+  .task .txt{font-size:11.5px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;flex:1}
+  .task.done .txt{text-decoration:line-through;color:var(--muted)}
+  .star{border:0;background:transparent;cursor:pointer;font-size:12px;line-height:1;padding:1px 2px;color:var(--line);flex:0 0 auto}
+  .star[aria-pressed="true"]{color:var(--accent)}
+  .del{border:0;background:transparent;cursor:pointer;color:var(--muted);font-size:13px;line-height:1;padding:0 2px;opacity:.5;flex:0 0 auto}
+  .del:hover{opacity:1;color:var(--accent)}
+  .add{display:flex;gap:5px;margin-top:7px}
+  .add input{flex:1;min-width:0;font:inherit;font-size:11.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+  .add input::placeholder{color:var(--muted)}
+  .add input:focus{outline:none;border-color:var(--accent)}
+  .add button{font:inherit;font-size:12px;font-weight:800;color:var(--on-accent);background:var(--accent);border:0;border-radius:8px;width:28px;cursor:pointer}
+  .empty-q{font-size:10.5px;color:var(--muted);padding:6px 2px;opacity:.75}
+
+  .foot{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;font-size:10.5px;color:var(--muted)}
+  .w.transparent{background:transparent}
+  .w.bare .bar,.w.bare .foot{display:none}
+  .w.bare{padding-top:0}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font-size:11.5px;font-weight:600;padding:8px 13px;border-radius:99px;opacity:0;pointer-events:none;transition:.22s;z-index:9}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:640px){
+    body{padding:12px}
+    .matrix{grid-template-columns:1fr}
+    .q{min-height:0}
+    .slots{grid-template-columns:1fr;gap:6px}
+    .slot{min-height:0}
+    .bar{flex-direction:column;align-items:stretch}
+    .ctrls{justify-content:flex-end}
+    h1{font-size:17px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="w" id="w" data-palette="pastel" data-mode="light">
+  <div class="bar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h7M4 12h16M4 18h10"/></svg></span>
+      <h1>오늘의 사분면</h1>
+      <span class="badge">EISENHOWER</span>
+    </div>
+    <div class="ctrls">
+      <div class="sws" role="group" aria-label="테마 프리셋" style="display:flex;gap:6px">
+        <button class="sw" data-p="pastel" aria-label="파스텔 테마" aria-pressed="true"></button>
+        <button class="sw" data-p="mono" aria-label="모노 테마" aria-pressed="false"></button>
+        <button class="sw" data-p="neon" aria-label="네온 테마" aria-pressed="false"></button>
+      </div>
+      <button class="ghost" id="modeBtn" aria-label="다크 모드 전환">☾</button>
+      <button class="ghost" id="resetBtn" aria-label="전체 비우기">↺</button>
+    </div>
+  </div>
+
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+
+  <section class="focus" aria-label="오늘 딱 3개">
+    <div class="fhead">
+      <h2>오늘 딱 3개</h2>
+      <p>이 3개만 끝내면 오늘은 성공</p>
+      <span class="cnt" id="focusCount">0 / 3</span>
+    </div>
+    <div class="slots" id="slots"></div>
+  </section>
+
+  <section class="matrix" id="matrix">
+    <div class="q" data-q="do">
+      <div class="qh"><span class="qn">불부터 끄기</span><span class="qt">긴급 · 중요</span><span class="qc" data-count="do">0</span></div>
+      <p class="qnote">오늘 안 하면 진짜 터지는 일. 3개 넘으면 하나는 내일로.</p>
+      <ul class="list" data-list="do"></ul>
+      <form class="add" data-add="do"><input type="text" placeholder="여기에 추가" aria-label="긴급하고 중요한 일 추가"><button type="submit" aria-label="추가">+</button></form>
+    </div>
+    <div class="q" data-q="plan">
+      <div class="qh"><span class="qn">이게 진짜</span><span class="qt">안 긴급 · 중요</span><span class="qc" data-count="plan">0</span></div>
+      <p class="qnote">안 미루면 제일 크게 남는 일. 근데 제일 미루게 되는 칸.</p>
+      <ul class="list" data-list="plan"></ul>
+      <form class="add" data-add="plan"><input type="text" placeholder="여기에 추가" aria-label="중요하지만 급하지 않은 일 추가"><button type="submit" aria-label="추가">+</button></form>
+    </div>
+    <div class="q" data-q="delegate">
+      <div class="qh"><span class="qn">남의 불</span><span class="qt">긴급 · 안 중요</span><span class="qc" data-count="delegate">0</span></div>
+      <p class="qnote">남이 급하다고 내가 타면 안 됨. 넘기거나, 시간 정해서 짧게.</p>
+      <ul class="list" data-list="delegate"></ul>
+      <form class="add" data-add="delegate"><input type="text" placeholder="여기에 추가" aria-label="급하지만 중요하지 않은 일 추가"><button type="submit" aria-label="추가">+</button></form>
+    </div>
+    <div class="q" data-q="drop">
+      <div class="qh"><span class="qn">안 해도 됨</span><span class="qt">안 긴급 · 안 중요</span><span class="qc" data-count="drop">0</span></div>
+      <p class="qnote">여기 쌓이는 건 죄책감이지 할 일이 아님. 지워도 됨.</p>
+      <ul class="list" data-list="drop"></ul>
+      <form class="add" data-add="drop"><input type="text" placeholder="여기에 추가" aria-label="중요하지도 급하지도 않은 일 추가"><button type="submit" aria-label="추가">+</button></form>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>끝낸 일 <b id="doneCount">0</b> / 전체 <b id="allCount">0</b></span>
+    <span>이 브라우저에만 저장 · 계정 필요 없음</span>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  const Q = new URLSearchParams(location.search);
+  const INSTANCE = (Q.get("id") || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 24);
+  const KEY = "adhd-pick3-eisenhower-v1" + (INSTANCE ? "::" + INSTANCE : "");
+  const QS = ["do","plan","delegate","drop"];
+  const QNAME = {do:"불부터 끄기", plan:"이게 진짜", delegate:"남의 불", drop:"안 해도 됨"};
+  const root = document.getElementById("w");
+  const slotsEl = document.getElementById("slots");
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  const defaults = {
+    palette: "pastel", mode: "light",
+    tasks: [
+      {id:"a1", text:"세금계산서 보내기", q:"do", done:false, focus:1},
+      {id:"a2", text:"포트폴리오 첫 문장 다시 쓰기", q:"plan", done:false, focus:2},
+      {id:"a3", text:"동호회 단톡 답장", q:"delegate", done:false, focus:0},
+      {id:"a4", text:"유튜브 알고리즘 정주행", q:"drop", done:false, focus:0}
+    ]
+  };
+
+  let S = load();
+  function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(!raw) return structuredClone(defaults);
+      const p = JSON.parse(raw);
+      return {
+        palette: p.palette || "pastel",
+        mode: p.mode || "light",
+        tasks: Array.isArray(p.tasks) ? p.tasks.map(t => ({
+          id: String(t.id || uid()), text: String(t.text || "").slice(0,120),
+          q: QS.includes(t.q) ? t.q : "do", done: !!t.done,
+          focus: Number.isFinite(t.focus) ? t.focus : 0
+        })).filter(t => t.text) : []
+      };
+    }catch(e){ return structuredClone(defaults); }
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+  }
+  function uid(){ return Math.random().toString(36).slice(2,9); }
+
+  function toast(msg){
+    toastEl.textContent = msg; toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toastEl.classList.remove("on"), 1900);
+  }
+
+  /* ---------- theme ---------- */
+  function applyTheme(){
+    root.dataset.palette = S.palette;
+    root.dataset.mode = S.mode;
+    const transparent = root.classList.contains("transparent");
+    const bgNow = transparent ? "transparent" : (getComputedStyle(root).getPropertyValue("--bg").trim() || "#FAF5EC");
+    document.body.style.background = bgNow;
+    document.documentElement.style.background = bgNow;
+    document.querySelectorAll(".sw").forEach(b=>{
+      b.setAttribute("aria-pressed", String(b.dataset.p === S.palette));
+    });
+    document.getElementById("modeBtn").textContent = S.mode === "dark" ? "☀" : "☾";
+    document.getElementById("modeBtn").setAttribute("aria-label", S.mode === "dark" ? "라이트 모드 전환" : "다크 모드 전환");
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    QS.forEach(q=>{
+      const list = document.querySelector('ul[data-list="'+q+'"]');
+      list.innerHTML = "";
+      const items = S.tasks.filter(t=>t.q === q);
+      if(!items.length){
+        const li = document.createElement("li");
+        li.className = "empty-q"; li.textContent = "비어 있음";
+        list.appendChild(li);
+      }
+      items.forEach(t=> list.appendChild(taskRow(t)));
+      document.querySelector('[data-count="'+q+'"]').textContent = items.filter(t=>!t.done).length;
+    });
+    renderSlots();
+    const done = S.tasks.filter(t=>t.done).length, all = S.tasks.length;
+    document.getElementById("doneCount").textContent = done;
+    document.getElementById("allCount").textContent = all;
+    document.getElementById("progBar").style.width = all ? (done/all*100).toFixed(1)+"%" : "0%";
+    applyTheme();
+    save();
+  }
+
+  function taskRow(t){
+    const li = document.createElement("li");
+    li.className = "task" + (t.done ? " done" : "");
+    li.draggable = true;
+    li.dataset.id = t.id;
+    li.innerHTML =
+      '<button class="grip" type="button" aria-label="다른 칸으로 옮기기" title="누르면 다음 칸으로 이동 · 끌어서 옮겨도 됨">⠿</button>' +
+      '<button class="check" type="button" role="checkbox" aria-checked="'+(t.done?"true":"false")+'" aria-label="완료 표시"></button>' +
+      '<span class="txt"></span>' +
+      '<button class="star" type="button" aria-pressed="'+(t.focus?"true":"false")+'" aria-label="오늘 딱 3개에 담기" title="오늘 딱 3개에 담기">★</button>' +
+      '<button class="del" type="button" aria-label="삭제" title="삭제">×</button>';
+    li.querySelector(".txt").textContent = t.text;
+
+    li.querySelector(".check").addEventListener("click", ()=>{
+      t.done = !t.done;
+      if(t.done && t.focus) t.focus = 0;  /* 끝낸 일은 3개 자리에서 내림 */
+      render();
+    });
+    li.querySelector(".star").addEventListener("click", ()=>{
+      if(t.focus){ t.focus = 0; render(); return; }
+      const used = S.tasks.filter(x=>x.focus).length;
+      if(used >= 3){ toast("3개가 이미 찼어. 하나 빼고 담아."); return; }
+      t.focus = used + 1;
+      render();
+    });
+    li.querySelector(".del").addEventListener("click", ()=>{
+      S.tasks = S.tasks.filter(x=>x.id !== t.id);
+      renumberFocus();
+      render();
+    });
+    li.querySelector(".grip").addEventListener("click", ()=>{
+      const i = QS.indexOf(t.q);
+      t.q = QS[(i+1) % 4];
+      toast("→ " + QNAME[t.q] + " 칸으로 옮겼어");
+      render();
+    });
+    li.addEventListener("dragstart", e=>{
+      li.classList.add("dragging");
+      e.dataTransfer.setData("text/plain", t.id);
+      e.dataTransfer.effectAllowed = "move";
+    });
+    li.addEventListener("dragend", ()=> li.classList.remove("dragging"));
+    return li;
+  }
+
+  function renumberFocus(){
+    let n = 1;
+    S.tasks.forEach(t=>{ if(t.focus) t.focus = n++; });
+  }
+
+  function renderSlots(){
+    slotsEl.innerHTML = "";
+    const picked = S.tasks.filter(t=>t.focus).sort((a,b)=>a.focus-b.focus).slice(0,3);
+    for(let i=0;i<3;i++){
+      const t = picked[i];
+      const d = document.createElement("div");
+      d.className = "slot" + (t ? " filled" : "");
+      if(t){
+        d.innerHTML = '<span class="n">'+(i+1)+'</span><span class="t'+(t.done?" done":"")+'"></span>' +
+          '<button class="x" type="button" aria-label="3개에서 빼기" title="빼기">×</button>';
+        d.querySelector(".t").textContent = t.text;
+        d.querySelector(".x").addEventListener("click", ()=>{ t.focus = 0; renumberFocus(); render(); });
+      }else{
+        d.innerHTML = '<span class="n">'+(i+1)+'</span><span class="empty">비어 있음 · 목록의 ★를 눌러 담기</span>';
+      }
+      slotsEl.appendChild(d);
+    }
+    const doneFocus = picked.filter(t=>t.done).length;
+    document.getElementById("focusCount").textContent = doneFocus + " / 3";
+  }
+
+  /* ---------- events ---------- */
+  document.querySelectorAll(".add").forEach(f=>{
+    f.addEventListener("submit", e=>{
+      e.preventDefault();
+      const input = f.querySelector("input");
+      const text = input.value.trim();
+      if(!text) return;
+      S.tasks.push({id:uid(), text, q:f.dataset.add, done:false, focus:0});
+      input.value = "";
+      render();
+    });
+  });
+
+  /* drag & drop */
+  document.querySelectorAll(".q").forEach(q=>{
+    q.addEventListener("dragover", e=>{ e.preventDefault(); e.dataTransfer.dropEffect="move"; q.classList.add("over"); });
+    q.addEventListener("dragleave", ()=> q.classList.remove("over"));
+    q.addEventListener("drop", e=>{
+      e.preventDefault(); q.classList.remove("over");
+      const id = e.dataTransfer.getData("text/plain");
+      const t = S.tasks.find(x=>x.id === id);
+      if(!t) return;
+      if(t.q !== q.dataset.q){ t.q = q.dataset.q; toast("→ " + QNAME[t.q] + " 칸으로 옮겼어"); }
+      render();
+    });
+  });
+
+  document.querySelectorAll(".sw").forEach(b=>{
+    b.addEventListener("click", ()=>{ S.palette = b.dataset.p; render(); });
+  });
+  document.getElementById("modeBtn").addEventListener("click", ()=>{
+    S.mode = S.mode === "dark" ? "light" : "dark"; render();
+  });
+  document.getElementById("resetBtn").addEventListener("click", ()=>{
+    if(!confirm("이 위젯에 적은 걸 전부 지울까? 되돌릴 수 없어.")) return;
+    S.tasks = []; render(); toast("비웠어");
+  });
+
+  /* URL 파라미터: ?theme=pastel|mono|neon &mode=light|dark &id=이 인스턴스 이름 &bg=transparent &bare=1 */
+  (function applyParams(){
+    const th = Q.get("theme");
+    if(["pastel","mono","neon"].includes(th)) S.palette = th;
+    const md = Q.get("mode");
+    if(["light","dark"].includes(md)) S.mode = md;
+    if(Q.get("bg") === "transparent"){ root.classList.add("transparent"); document.body.style.background = "transparent"; }
+    if(Q.get("bare") === "1") root.classList.add("bare");
+    const ttl = Q.get("title");
+    if(ttl) document.querySelector("h1").textContent = ttl.slice(0,30);
+  })();
+
+  render();
+})();
+</script>
+</body>
+</html>
